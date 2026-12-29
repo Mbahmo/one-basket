@@ -1,0 +1,43 @@
+<!doctype html>
+<!--
+  One Basket: a marketplace page whose chat plans a basket across vendors. It has no build step and no server code.
+  AI Connect's script defines <aiconnect-chat>, and src/main.js gives the chat its tools.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>One Basket</title>
+    <meta name="description" content="Plan one basket across several vendors, shipping included, with your own AI." />
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1.30/dist/aiconnect-elements.js" defer></script>
+    <script type="module" src="src/main.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>One Basket</h1>
+        <p>
+          Three vendors, three shipping rules. Say what you need, and the assistant finds the cheapest way to split it.
+          Your own AI account answers, and the vendors and products here are made up.
+        </p>
+      </header>
+      <aiconnect-chat variant="inline" heading="Basket planner" credit
+        placeholder="What do you need?"
+        system="You help shoppers of One Basket, a marketplace with several vendors. Search the products before you name one. Never add up prices yourself: call plan_basket for every total you state, and repeat its amounts exactly. Say which vendor sends what and why the split is cheaper. Call fill_cart only when the shopper asks to fill the cart. The page draws the plan under your answer, so keep your answer to a few sentences. Answer in the shopper's language."
+        suggestions='["Smoked paprika, chili crisp and jasmine rice, as cheap as possible", "Smoked paprika, saffron, chili crisp and a spice grinder in one delivery"]'
+        tool-labels='{"search_products": "Searching the products", "plan_basket": "Comparing the vendors", "fill_cart": "Fill the cart"}'></aiconnect-chat>
+      <div class="columns">
+        <section aria-labelledby="products-title">
+          <h2 id="products-title">Products</h2>
+          <ul id="products"></ul>
+        </section>
+        <section aria-labelledby="cart-title">
+          <h2 id="cart-title">Cart</h2>
+          <div id="cart-body" aria-live="polite"></div>
+          <button id="empty-cart" type="button" hidden>Empty the cart</button>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

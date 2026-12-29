@@ -1,0 +1,13 @@
+{
+  "name": "one-basket",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A marketplace page whose AI chat plans one basket across several vendors, shipping included. Built with AI Connect.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"test/*.test.js\""
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

@@ -1,0 +1,93 @@
+body {
+  margin: 0;
+  background: var(--aic-ground, #fff);
+  color: var(--aic-ink, #1b1b1f);
+  font: 16px/1.5 system-ui, sans-serif;
+}
+
+main {
+  display: grid;
+  gap: 28px;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 32px 20px 80px;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(30px, 5vw, 42px);
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  margin-bottom: 12px;
+  font-size: 20px;
+}
+
+h3 {
+  font-size: 15px;
+}
+
+header p,
+#products span,
+.quiet {
+  color: var(--aic-muted, #5c5c66);
+}
+
+aiconnect-chat {
+  --aic-inline-height: 560px;
+}
+
+.columns {
+  display: grid;
+  gap: 28px;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+#products {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#products span {
+  display: block;
+  font-size: 14px;
+}
+
+.basket {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--aic-border, #d9d9e0);
+  border-radius: 12px;
+}
+
+.row {
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+}
+
+.amount {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.total {
+  padding-top: 12px;
+  border-top: 1px solid var(--aic-border, #d9d9e0);
+  font-weight: 600;
+}
+
+#empty-cart {
+  margin-top: 12px;
+}
